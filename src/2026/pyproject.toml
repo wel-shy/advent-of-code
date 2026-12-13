@@ -13,7 +13,7 @@ dependencies = []
 aoc = "solutions:main"
 
 [tool.uv.build-backend]
-module-name = "solutions"
+module-name = ["solutions", "lib"]
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]

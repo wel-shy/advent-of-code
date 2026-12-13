@@ -1,13 +1,7 @@
 from functools import reduce
-from pathlib import Path
 from typing import Sequence
 
-INPUTS = Path(__file__).resolve().parents[2] / "inputs"
-
-
-def get_input() -> list[str]:
-    with open(INPUTS / "1.txt") as file:
-        return file.readlines()
+from lib import get_input
 
 
 def count_instances(items: list[int]) -> dict[int, int]:
@@ -31,7 +25,7 @@ def sort_by_counts(
 
 
 def part_1() -> int:
-    lines = [int(x) for x in get_input()]
+    lines = [int(x) for x in get_input(1)]
     counts = sort_by_counts(count_instances(lines))
     top_items = [k for k, _ in counts[0:3]]
 
@@ -41,7 +35,7 @@ def part_1() -> int:
 
 
 def part_2() -> int:
-    lines = [int(x) for x in get_input()]
+    lines = [int(x) for x in get_input(1)]
     counts = sort_by_counts(count_instances(lines), False)
     top_items = [k for k, _ in counts[0:3]]
 
