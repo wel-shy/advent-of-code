@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format-2026
+        name: ruff format (2026)
+        entry: uv run --project src/2026 ruff format
+        language: system
+        types: [python]
+        files: ^src/2026/

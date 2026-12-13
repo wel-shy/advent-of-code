@@ -3,7 +3,9 @@ import importlib
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="aoc", description="Run an Advent of Code 2026 solution.")
+    parser = argparse.ArgumentParser(
+        prog="aoc", description="Run an Advent of Code 2026 solution."
+    )
     parser.add_argument("day", type=int, help="day number, e.g. 2")
     args = parser.parse_args()
 
@@ -12,6 +14,8 @@ def main() -> None:
     except ModuleNotFoundError as e:
         if e.name != f"solutions.day_{args.day}":
             raise
-        parser.error(f"no solution for day {args.day} (expected src/solutions/day_{args.day}.py)")
+        parser.error(
+            f"no solution for day {args.day} (expected src/solutions/day_{args.day}.py)"
+        )
 
     module.main()
