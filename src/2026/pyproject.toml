@@ -1,0 +1,20 @@
+[project]
+name = "2026"
+version = "0.1.0"
+description = "Advent of Code 2026 solutions"
+readme = "README.md"
+authors = [
+    { name = "Daniel Welsh", email = "danjwelsh24@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+aoc = "solutions:main"
+
+[tool.uv.build-backend]
+module-name = "solutions"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
