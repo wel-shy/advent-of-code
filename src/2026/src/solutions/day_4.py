@@ -3,18 +3,19 @@ from functools import reduce
 
 
 def check_key_len(row: list[str], key_len: int, lookup: dict[int, str]) -> bool:
-    unique_chars = set([r for r in row if r != "?"])
-
-    for char in unique_chars:
-        first_index = row.index(char)
+    for cur in range(0, len(row)):
         indexes_to_check = [
-            idx + first_index for idx in range(0, len(row)) if idx % key_len == 0
+            idx + cur
+            for idx in range(0, len(row))
+            if (idx % key_len == 0) and (idx < len(row))
         ]
-        indexes_to_check = [idx for idx in indexes_to_check if idx < len(row)]
+        first_char = row[cur]
 
-        for i in indexes_to_check:
-            if lookup.get(i, char) != char:
-                return False
+        chars = [lookup.get(i, first_char) for i in indexes_to_check]
+        chars = [c for c in chars if c != "?"]
+
+        if len(set(chars)) > 1:
+            return False
 
     return True
 
@@ -35,11 +36,7 @@ def get_min_key_len(row: list[str]):
 def part_1(input: list[str]) -> int:
     rows = [row.strip() for row in input]
     pattern_lengths = [(get_min_key_len(list(row)), row) for row in rows]
-    wrong_answers = [p for l, p in pattern_lengths if l < 0]
-    print(wrong_answers)
-
     pattern_lengths = [length for length, _ in pattern_lengths]
-    print(pattern_lengths)
 
     return reduce(lambda x, y: x + y, pattern_lengths)
 
