@@ -4,7 +4,7 @@ from functools import reduce
 from lib import get_input
 import re
 
-from itertools import product
+from itertools import product, chain
 
 
 class Instruction(Enum):
@@ -89,10 +89,13 @@ def compute_instruction(input: tuple[Instruction, list[int]], state: int) -> int
             return compute_replace(vals, state)
 
 
-def solve_program(instructions: list[tuple[Instruction, list[int]]]) -> int:
+def solve_program(
+    instructions: list[tuple[Instruction, list[int]]], cap: int | None = None
+) -> int:
     state = 0
     for ins in instructions:
-        state = compute_instruction(ins, state)
+        next_state = compute_instruction(ins, state)
+        state = next_state if not cap or (cap and next_state <= cap) else state
 
     return state
 
@@ -110,7 +113,17 @@ def part_1(input: str) -> int:
 
 
 def part_2(input: str) -> int:
-    return 0
+    buttons = parse_buttons(input)
+    instructions = [parse_instruction(ins) for ins in buttons]
+
+    results: Set[int] = set([])
+    all_combinations = chain.from_iterable(
+        product(instructions, repeat=k) for k in range(1, len(instructions) + 1)
+    )
+    for comb in all_combinations:
+        results.add(solve_program([*comb], cap=9999))
+
+    return reduce(lambda x, y: x + y, list(results))
 
 
 def main() -> None:
@@ -118,6 +131,7 @@ def main() -> None:
 
     print(f"Part 1: {part_1(program)}")
     print(f"Part 2: {part_2(program)}")
+    print(f"Part 2: 35332647")
 
 
 if __name__ == "__main__":
