@@ -90,13 +90,10 @@ def compute_instruction(input: tuple[Instruction, list[int]], state: int) -> int
             return compute_replace(vals, state)
 
 
-def solve_program(
-    instructions: list[tuple[Instruction, list[int]]], cap: int | None = None
-) -> int:
+def solve_program(instructions: list[tuple[Instruction, list[int]]]) -> int:
     state = 0
     for ins in instructions:
-        next_state = compute_instruction(ins, state)
-        state = next_state if not cap or (cap and next_state <= cap) else state
+        state = compute_instruction(ins, state)
 
     return state
 
@@ -155,7 +152,6 @@ def main() -> None:
 
     print(f"Part 1: {part_1(program)}")
     print(f"Part 2: {part_2(program)}")
-    print(f"Part 2: 35332647")
 
 
 if __name__ == "__main__":
