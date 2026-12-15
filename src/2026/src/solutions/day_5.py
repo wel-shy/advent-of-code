@@ -1,10 +1,11 @@
 from enum import Enum
+from queue import Queue
 from typing import Set
 from functools import reduce
 from lib import get_input
 import re
 
-from itertools import product, chain
+from itertools import product
 
 
 class Instruction(Enum):
@@ -100,6 +101,36 @@ def solve_program(
     return state
 
 
+def bfs(buttons: list[str]) -> set[int]:
+    queue: Queue[tuple[str, int]] = Queue()
+    values: set[int] = set([0])
+    solved: set[tuple[str, int]] = set()
+
+    for button in buttons:
+        queue.put((button, 0))
+
+    while not queue.empty():
+        ins_val = queue.get()
+        if ins_val in solved:
+            continue
+
+        button, val = ins_val
+        instruction = parse_instruction(button)
+        candidate_val = compute_instruction(instruction, val)
+
+        next_val = candidate_val if candidate_val <= 9999 else val
+
+        solved.add((button, val))
+        values.add(next_val)
+
+        for b in buttons:
+            next_item = (b, next_val)
+            if next_item not in solved:
+                queue.put(next_item)
+
+    return values
+
+
 def part_1(input: str) -> int:
     buttons = parse_buttons(input)
     instructions = [parse_instruction(ins) for ins in buttons]
@@ -114,16 +145,9 @@ def part_1(input: str) -> int:
 
 def part_2(input: str) -> int:
     buttons = parse_buttons(input)
-    instructions = [parse_instruction(ins) for ins in buttons]
+    all_vals = bfs(buttons)
 
-    results: Set[int] = set([])
-    all_combinations = chain.from_iterable(
-        product(instructions, repeat=k) for k in range(1, len(instructions) + 1)
-    )
-    for comb in all_combinations:
-        results.add(solve_program([*comb], cap=9999))
-
-    return reduce(lambda x, y: x + y, list(results))
+    return reduce(lambda x, y: x + y, list(all_vals))
 
 
 def main() -> None:
